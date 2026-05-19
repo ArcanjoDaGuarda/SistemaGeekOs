@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Configurações - Sistema GeekOS{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mb-4">Configurações da Loja</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="nome" class="form-label">Nome da Loja</label>
+            <input type="text" class="form-control" id="nome" name="nome" value="{{ config.nome }}">
+        </div>
+
+        <div class="mb-3">
+            <label for="telefone" class="form-label">Telefone</label>
+            <input type="text" class="form-control" id="telefone" name="telefone" value="{{ config.telefone }}">
+        </div>
+
+        <div class="mb-3">
+            <label for="email" class="form-label">E-mail</label>
+            <input type="email" class="form-control" id="email" name="email" value="{{ config.email }}">
+        </div>
+
+        <div class="mb-3">
+            <label for="endereco" class="form-label">Endereço</label>
+            <input type="text" class="form-control" id="endereco" name="endereco" value="{{ config.endereco }}">
+        </div>
+
+        <div class="mb-3">
+            <label for="horario_funcionamento" class="form-label">Horário de Funcionamento</label>
+            <input type="text" class="form-control" id="horario_funcionamento" name="horario_funcionamento" value="{{ config.horario_funcionamento }}">
+        </div>
+
+        <div class="mb-3">
+            <label for="cnpj" class="form-label">CNPJ</label>
+            <input type="text" class="form-control" id="cnpj" name="cnpj" value="{{ config.cnpj }}">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Salvar Configurações</button>
+    </form>
+</div>
+{% endblock %}

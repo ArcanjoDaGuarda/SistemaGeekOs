@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block title %}Relatórios - Sistema GeekOS{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white text-center">
+            <h3><i class="bi bi-graph-up"></i> Relatórios Gerais</h3>
+        </div>
+        <div class="card-body">
+
+            <form method="get" class="row g-3 mb-4">
+                <div class="col-md-5">
+                    <label for="data_inicio" class="form-label">Data Início:</label>
+                    <input type="date" id="data_inicio" name="data_inicio" value="{{ data_inicio }}" class="form-control">
+                </div>
+                <div class="col-md-5">
+                    <label for="data_fim" class="form-label">Data Fim:</label>
+                    <input type="date" id="data_fim" name="data_fim" value="{{ data_fim }}" class="form-control">
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">Filtrar</button>
+                </div>
+            </form>
+
+            <div class="row text-center mb-4">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="text-muted">Total de Serviços</h5>
+                            <h3 class="text-primary"><i class="bi bi-tools"></i> {{ total_servicos }}</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mt-3 mt-md-0">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="text-muted">Valor Total de Serviços</h5>
+                            <h3 class="text-success"><i class="bi bi-currency-dollar"></i> R$ {{ total_valor_servicos|floatformat:2 }}</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mt-3 mt-md-0">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="text-muted">Serviços nos Últimos 30 Dias</h5>
+                            <h3 class="text-warning"><i class="bi bi-calendar-event"></i> {{ total_servicos_30_dias }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <h5 class="text-center mb-4">Análise Financeira</h5>
+            <div class="row text-center mb-4">
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h6 class="text-muted">Entradas</h6>
+                            <h4 class="text-success">R$ {{ total_entradas|floatformat:2 }}</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mt-3 mt-md-0">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h6 class="text-muted">Saídas</h6>
+                            <h4 class="text-danger">R$ {{ total_saidas|floatformat:2 }}</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mt-3 mt-md-0">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h6 class="text-muted">Lucro / Prejuízo</h6>
+                            <h4 class="{% if resultado >= 0 %}text-primary{% else %}text-warning{% endif %}">
+                                R$ {{ resultado|floatformat:2 }}
+                            </h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <canvas id="graficoFinanceiro" height="100"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('graficoFinanceiro').getContext('2d');
+    const grafico = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Entradas', 'Saídas', 'Lucro/Prejuízo'],
+            datasets: [{
+                label: 'Valores em R$',
+                data: [
+                    {{ total_entradas|default:0 }},
+                    {{ total_saidas|default:0 }},
+                    {{ resultado|default:0 }}
+                ],
+                backgroundColor: [
+                    'rgba(75, 192, 192, 0.7)',
+                    'rgba(255, 99, 132, 0.7)',
+                    {{ resultado }} >= 0 ? 'rgba(54, 162, 235, 0.7)' : 'rgba(255, 206, 86, 0.7)'
+                ],
+                borderColor: [
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(255, 99, 132, 1)',
+                    {{ resultado }} >= 0 ? 'rgba(54, 162, 235, 1)' : 'rgba(255, 206, 86, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+</script>
+{% endblock %}

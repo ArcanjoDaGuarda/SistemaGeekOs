@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Sistema Chaveiro Ideal{% endblock %}</title>
+    <title>{% block title %}Sistema GeekOS{% endblock %}</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0-alpha1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css">
 </head>
 <body style="background-color: #f8f9fa;">
 
@@ -21,19 +22,45 @@
 
     <div class="d-flex">
         <!-- Menu lateral -->
-        <div class="bg-light p-3" style="width: 250px; height: 100vh;">
-            <h4>Menu</h4>
-            <ul class="list-unstyled">
-                <li><a href="{% url 'home' %}" class="text-decoration-none">Página Inicial</a></li>
-                <li><a href="{% url 'servicos' %}" class="text-decoration-none">Serviços</a></li>
-                <li><a href="#" class="text-decoration-none">Estoques</a></li>
-                <li><a href="#" class="text-decoration-none">Relatórios</a></li>
-                <li><a href="#" class="text-decoration-none">Configurações</a></li>
-                <li>
-                    <form action="{% url 'logout' %}" method="post" style="display: inline;">
+        <div class="p-3" style="width: 250px; height: 100vh; background-color: #e3f2fd; box-shadow: 2px 0 5px rgba(0,0,0,0.1);">
+            <h4 class="text-center mb-4 text-primary">📌 Menu</h4>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a href="{% url 'home' %}" class="nav-link text-dark fw-semibold">
+                        <i class="bi bi-house-door"></i> Página Inicial
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'servicos' %}" class="nav-link text-dark fw-semibold">
+                        <i class="bi bi-tools"></i> Serviços
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'relatorios' %}" class="nav-link text-dark fw-semibold">
+                        <i class="bi bi-graph-up"></i> Relatórios
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'financeiro' %}" class="nav-link text-dark fw-semibold">
+                        <i class="bi bi-cash-coin"></i> Financeiro
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'listar_estoque' %}" class="nav-link text-dark fw-semibold">
+                        <i class="bi bi-box"></i> Estoque
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="{% url 'configuracoes' %}" class="nav-link text-dark fw-semibold">
+                        <i class="bi bi-gear"></i> Configurações
+                    </a>
+                </li>
+                <li class="nav-item mt-3">
+                    <form action="{% url 'logout' %}" method="post">
                         {% csrf_token %}
-                        <button type="submit" class="btn btn-link text-decoration-none p-0 m-0" style="border: none; background: none; color: #0d6efd;">
-                            Sair
+                        <button type="submit" class="btn btn-outline-danger w-100">
+                            <i class="bi bi-box-arrow-right"></i> Sair
                         </button>
                     </form>
                 </li>

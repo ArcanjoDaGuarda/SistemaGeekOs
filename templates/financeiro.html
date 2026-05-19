@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Financeiro - Sistema GeekOS{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-success text-white text-center">
+            <h3><i class="bi bi-cash-stack"></i> Entradas e Saídas</h3>
+        </div>
+        <div class="card-body">
+            <div class="d-flex justify-content-between mb-3">
+                <a href="{% url 'adicionar_financeiro' %}" class="btn btn-success">
+                    <i class="bi bi-plus-circle"></i> Adicionar
+                </a>
+            </div>
+
+            <!-- Formulário de Pesquisa -->
+            <form method="GET" action="{% url 'pesquisar_financeiro' %}" class="input-group mb-3">
+                <input type="text" name="q" class="form-control" placeholder="Pesquisar por descrição ou data..." value="{{ request.GET.q }}">
+                <button type="submit" class="btn btn-info text-white">
+                    <i class="bi bi-search"></i> Pesquisar
+                </button>
+            </form>
+
+            {% if registros %}
+                <div class="row">
+                    {% for registro in registros %}
+                        <div class="col-md-6 mb-3">
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title {% if registro.tipo == 'entrada' %}text-success{% else %}text-danger{% endif %}">
+                                        <i class="bi {% if registro.tipo == 'entrada' %}bi-arrow-down-circle{% else %}bi-arrow-up-circle{% endif %}"></i>
+                                        {{ registro.get_tipo_display }} - R$ {{ registro.valor }}
+                                    </h5>
+                                    <p class="card-text text-muted">{{ registro.descricao }}</p>
+                                    <p class="card-text"><strong>Data:</strong> {{ registro.data }}</p>
+                                    <div class="d-flex justify-content-end">
+                                        <a href="{% url 'alterar_financeiro' registro.id %}" class="btn btn-warning btn-sm me-2">
+                                            <i class="bi bi-pencil"></i> Alterar
+                                        </a>
+
+                                        <form method="post" action="{% url 'excluir_financeiro' registro.id %}" style="display:inline;">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                <i class="bi bi-x-circle"></i> Excluir
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-secondary text-center" role="alert">
+                    Nenhuma entrada ou saída registrada.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

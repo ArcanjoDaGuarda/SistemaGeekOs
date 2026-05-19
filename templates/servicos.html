@@ -1,30 +1,62 @@
 {% extends 'base.html' %}
 
-{% block title %}Serviços - Sistema Chaveiro Ideal{% endblock %}
+{% block title %}Serviços - Sistema GeekOS{% endblock %}
 
 {% block content %}
-<div class="card">
-    <div class="card-header text-center">
-        <h3>Serviços Disponíveis</h3>
-    </div>
-    <div class="card-body">
-        <div class="mb-3">
-            <a href="{% url 'adicionar_servico' %}" class="btn btn-primary">Adicionar</a>
-            <a href="{% url 'servicos_para_excluir' %}" class="btn btn-danger">Excluir</a>
-            <a href="{% url 'pesquisar_servico' %}" class="btn btn-info">Pesquisar</a>
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white text-center">
+            <h3><i class="bi bi-tools"></i> Serviços Disponíveis</h3>
         </div>
-        <ul class="list-group">
-            {% for servico in servicos %}
-                <li class="list-group-item">
-                    <h5>{{ servico.nome }}</h5>
-                    <p>{{ servico.descricao }}</p>
-                    <a href="{% url 'alterar_servico' id=servico.id %}" class="btn btn-warning">Alterar</a>
-                    <a href="{% url 'confirmar_exclusao' id=servico.id %}" class="btn btn-danger">Excluir</a>
-                </li>
-            {% empty %}
-                <li class="list-group-item">Nenhum serviço disponível.</li>
-            {% endfor %}
-        </ul>
+        <div class="card-body">
+            <div class="d-flex justify-content-between mb-3">
+                <a href="{% url 'adicionar_servico' %}" class="btn btn-success">
+                    <i class="bi bi-plus-circle"></i> Adicionar
+                </a>
+            </div>
+
+            <!-- Formulário de Pesquisa -->
+            <form method="GET" action="{% url 'pesquisar_servico' %}" class="input-group mb-3">
+                <input type="text" name="q" class="form-control" placeholder="Pesquisar por nome ou data..." value="{{ request.GET.q }}">
+                <button type="submit" class="btn btn-info text-white">
+                    <i class="bi bi-search"></i> Pesquisar
+                </button>
+            </form>
+
+            {% if servicos %}
+                <div class="row">
+                    {% for servico in servicos %}
+                        <div class="col-md-6 mb-3">
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title text-primary">
+                                        <i class="bi bi-gear"></i> {{ servico.nome }}
+                                    </h5>
+                                    <p class="card-text text-muted">{{ servico.descricao }}</p>
+                                    <p class="card-text"><strong>Data:</strong> {{ servico.data }}</p>
+                                    <div class="d-flex justify-content-end">
+                                        <a href="{% url 'alterar_servico' servico.id %}" class="btn btn-warning btn-sm me-2">
+                                            <i class="bi bi-pencil"></i> Alterar
+                                        </a>
+
+                                        <form method="post" action="{% url 'excluir_servico' servico.id %}" style="display:inline;">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                <i class="bi bi-x-circle"></i> Excluir
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-secondary text-center" role="alert">
+                    Nenhum serviço disponível.
+                </div>
+            {% endif %}
+        </div>
     </div>
 </div>
 {% endblock %}

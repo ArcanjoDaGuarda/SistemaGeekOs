@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}Estoque - Sistema GeekOS{% endblock %}
+
+{% block content %}
+<!-- Container para os toasts -->
+<div id="toast-container" style="position: fixed; top: 20px; right: 20px; z-index: 9999;"></div>
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-warning text-white text-center">
+            <h3><i class="bi bi-box-seam"></i> Controle de Estoque</h3>
+        </div>
+        <div class="card-body">
+            <!-- Botão para adicionar produto -->
+            <div class="d-flex justify-content-end mb-3">
+                <a href="{% url 'adicionar_produto' %}" class="btn btn-success">
+                    <i class="bi bi-plus-circle"></i> Adicionar Produto
+                </a>
+            </div>
+
+            {% if produtos %}
+                <div class="row">
+                    {% for produto in produtos %}
+                        <div class="col-md-6 mb-3">
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title text-primary">
+                                        <i class="bi bi-box"></i> {{ produto.nome }}
+                                    </h5>
+                                    <p class="card-text">
+                                        <strong>Descrição:</strong> {{ produto.descricao|default:"Sem descrição" }}<br>
+                                        <strong>Quantidade:</strong> {{ produto.quantidade }}<br>
+                                        <strong>Preço de Custo:</strong> R$ {{ produto.preco_custo|floatformat:2 }}<br>
+                                        <strong>Preço de Venda:</strong> R$ {{ produto.preco_venda|floatformat:2 }}
+                                    </p>
+
+                                    <!-- Formulário embutido para alterar quantidade -->
+                                    <form method="POST" action="{% url 'atualizar_quantidade' produto.id %}" class="d-flex align-items-center mb-2">
+                                        {% csrf_token %}
+                                        <label class="me-2 mb-0"><strong>Nova Quantidade:</strong></label>
+                                        <input type="number" name="nova_quantidade" min="0" class="form-control form-control-sm w-25 me-2" required>
+                                        <button type="submit" class="btn btn-outline-primary btn-sm">
+                                            <i class="bi bi-check-circle"></i> Atualizar
+                                        </button>
+                                    </form>
+
+                                    <div class="d-flex justify-content-end">
+                                        <a href="{% url 'alterar_produto' produto.id %}" class="btn btn-warning btn-sm me-2">
+                                            <i class="bi bi-pencil-square"></i> Alterar Produto
+                                        </a>
+                                        <a href="{% url 'remover_produto' produto.id %}" class="btn btn-danger btn-sm">
+                                            <i class="bi bi-trash"></i> Remover
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-secondary text-center" role="alert">
+                    Nenhum produto cadastrado no estoque.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+  // Função para criar e mostrar um toast
+  function showToast(message, type='success') {
+    const toast = document.createElement('div');
+    toast.textContent = message;
+    toast.style.minWidth = '250px';
+    toast.style.marginBottom = '10px';
+    toast.style.padding = '10px 20px';
+    toast.style.borderRadius = '5px';
+    toast.style.color = '#fff';
+    toast.style.fontWeight = 'bold';
+    toast.style.boxShadow = '0 0 10px rgba(0,0,0,0.2)';
+    toast.style.opacity = '1';
+    toast.style.transition = 'opacity 0.5s ease-out';
+
+    if(type === 'success') {
+      toast.style.backgroundColor = '#4BB543'; // verde
+    } else if(type === 'error') {
+      toast.style.backgroundColor = '#E74C3C'; // vermelho
+    } else {
+      toast.style.backgroundColor = '#333'; // padrão
+    }
+
+    document.getElementById('toast-container').appendChild(toast);
+
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      setTimeout(() => toast.remove(), 500);
+    }, 3500);
+  }
+
+  window.onload = function() {
+    {% if messages %}
+      {% for message in messages %}
+        showToast("{{ message|escapejs }}", "{{ message.tags }}");
+      {% endfor %}
+    {% endif %}
+  }
+</script>
+{% endblock %}

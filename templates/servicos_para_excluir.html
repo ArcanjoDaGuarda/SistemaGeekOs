@@ -14,7 +14,7 @@
                     <h5>{{ servico.nome }}</h5>
                     <p>{{ servico.descricao }}</p>
                     <!-- Link para a página de confirmação de exclusão -->
-                    <a href="{% url 'confirmar_exclusao' id=servico.id %}" class="btn btn-danger">Excluir</a>
+                    <a href="{% url 'excluir_servico' servico.id %}" class="btn btn-danger">Excluir</a>
                 </li>
             {% empty %}
                 <li class="list-group-item">Nenhum serviço disponível para exclusão.</li>

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Remover Produto - Sistema GeekOS{% endblock %}
+{% block content %}
+<div class="container">
+    <h2 class="text-danger mb-4">❌ Remover Produto</h2>
+
+    <p>Você tem certeza que deseja remover o produto <strong>{{ produto.nome }}</strong>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">
+            <i class="bi bi-trash-fill"></i> Confirmar Remoção
+        </button>
+        <a href="{% url 'listar_estoque' %}" class="btn btn-secondary">
+            <i class="bi bi-x-circle"></i> Cancelar
+        </a>
+    </form>
+</div>
+{% endblock %}

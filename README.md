@@ -1,2 +1,2 @@
-# SistemaChaveiroIdeal
-Sistema feito para administração do Chaveiro Ideal
+# SistemaGeekOS
+Sistema feito para administração da Capel Celulares (Antiga espaco geek)
